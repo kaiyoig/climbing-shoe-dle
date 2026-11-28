@@ -19,3 +19,12 @@ Lowkey collecting this information will be a pretty difficult part of the projec
 # Basic Functionality
 - Maybe only a small set of shoes for now
 - Some kind of autocorrect? or maybe it can be a drop down menu instead like the genshindle to make things easier
+
+## design stuff
+
+Frontend - leave it to claude
+- Basically model it after the genshindle website, i think that looks fine
+
+Backend todo
+- Make makeshift list of climbing shoes as a json
+- Checking the shoe guessed and all its properties, against the correct shoe, then returning the feedback
