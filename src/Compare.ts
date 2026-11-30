@@ -5,6 +5,7 @@ export type Direction = "correct" | "higher" | "lower";
 
 export type GuessResult = {
   shoeGuessed: Shoe;
+  name: Match;
   brand: Match;
   rubber: Match;
   asymmetry: Direction;
@@ -28,6 +29,7 @@ const direction = (guess: number, answer: number): Direction => {
 export function compareShoes(guess: Shoe, answer: Shoe): GuessResult {
   return {
     shoeGuessed: guess,
+    name: exact(guess.name, answer.name),
     brand: exact(guess.brand, answer.brand),
     rubber: exact(guess.rubber, answer.rubber),
     asymmetry: direction(
