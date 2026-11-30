@@ -32,3 +32,17 @@ export function getRandomShoe(): Shoe {
     downturn: shoeData.downturn as Downturn,
   };
 }
+
+export function getAllShoes(): Shoe[] {
+  const shoes: Shoe[] = [];
+
+  data.forEach((shoe) => {
+    shoes.push({
+      ...shoe,
+      asymmetry: shoe.asymmetry as Asymmetry,
+      downturn: shoe.downturn as Downturn,
+    });
+  });
+
+  return shoes;
+}
