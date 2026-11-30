@@ -26,5 +26,6 @@ Frontend - leave it to claude
 - Basically model it after the genshindle website, i think that looks fine
 
 Backend todo
+- Game instance 
 - Make makeshift list of climbing shoes as a json
 - Checking the shoe guessed and all its properties, against the correct shoe, then returning the feedback
