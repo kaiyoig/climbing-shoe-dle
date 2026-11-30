@@ -6,6 +6,42 @@
     "asymmetry": "High",
     "downturn": "Aggressive",
     "year": 2007,
-    "price": 219.00
+    "price": 219
+  },
+  {
+    "name": "Drago",
+    "brand": "Scarpa",
+    "rubber": "Vibram XS Grip 2",
+    "asymmetry": "High",
+    "downturn": "Aggressive",
+    "year": 2016,
+    "price": 229
+  },
+  {
+    "name": "Tarantulace",
+    "brand": "La Sportiva",
+    "rubber": "FriXion RS",
+    "asymmetry": "Low",
+    "downturn": "Flat",
+    "year": 2011,
+    "price": 99
+  },
+  {
+    "name": "Drone CS HV",
+    "brand": "Mad Rock",
+    "rubber": "Xtreme Friction",
+    "asymmetry": "High",
+    "downturn": "Aggressive",
+    "year": 2022,
+    "price": 179
+  },
+  {
+    "name": "Hiangle Pro",
+    "brand": "Five Ten",
+    "rubber": "Stealth C4",
+    "asymmetry": "Moderate",
+    "downturn": "Aggressive",
+    "year": 2021,
+    "price": 170
   }
 ]
