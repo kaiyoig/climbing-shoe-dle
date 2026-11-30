@@ -1,3 +1,5 @@
+import data from "./data/shoes.json";
+
 export const Asymmetry = {
   Low: "Low",
   Moderate: "Moderate",
@@ -21,3 +23,12 @@ export type Shoe = {
   year: number;
   price: number;
 };
+
+export function getRandomShoe(): Shoe {
+  const shoeData = data[Math.floor(Math.random() * data.length)];
+  return {
+    ...shoeData,
+    asymmetry: shoeData.asymmetry as Asymmetry,
+    downturn: shoeData.downturn as Downturn,
+  };
+}
