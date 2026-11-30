@@ -1,24 +1,43 @@
+import { compareShoes, type GuessResult } from "./Compare";
 import { type Shoe } from "./Shoe";
 
 const DEFAULT_GUESSES: number = 5;
 
-export class Game {
+export type GameStatus = "playing" | "won" | "lost";
+
+export type GameState = {
+  shoe: Shoe;
   totalGuesses: number;
-  guessesUsed: number;
-  guesses: Shoe[];
-  gameOver: boolean;
+  guessResults: GuessResult[];
+  gameStatus: GameStatus;
+};
 
-  constructor() {
-    this.totalGuesses = DEFAULT_GUESSES;
-    this.guessesUsed = 0;
-    this.guesses = [];
-    this.gameOver = false;
-  }
+export function newGame(
+  answer: Shoe,
+  totalGuesses = DEFAULT_GUESSES,
+): GameState {
+  return {
+    shoe: answer,
+    totalGuesses: totalGuesses,
+    guessResults: [],
+    gameStatus: "playing",
+  };
+}
 
-  addGuess(guess: Shoe): void {
-    this.guessesUsed++;
-    this.guesses.push(guess);
+export function makeGuess(state: GameState, guess: Shoe): GameState {
+  if (state.gameStatus !== "playing") return state;
+  // disallow repeats
+  if (state.guessResults.some((r) => r.shoeGuessed.name === guess.name))
+    return state;
 
-    this.gameOver = this.guessesUsed >= this.totalGuesses;
-  }
+  const result = compareShoes(guess, state.shoe);
+  const results = [...state.guessResults, result];
+
+  const won = result.name === "correct";
+  const status = won
+    ? "won"
+    : results.length >= state.totalGuesses
+      ? "lost"
+      : "playing";
+  return { ...state, guessResults: results, gameStatus: status };
 }
