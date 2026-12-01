@@ -4,7 +4,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { createInterface } from "node:readline/promises";
 import { stdin, stdout } from "node:process";
-import { Asymmetry, Downturn, type Shoe } from "../src/Shoe.ts";
+import { Asymmetry, Downturn, Volume, type Shoe } from "../src/Shoe.ts";
 
 const SHOES_PATH = new URL("../src/data/shoes.json", import.meta.url);
 const MIN_YEAR = 1900;
@@ -187,6 +187,7 @@ async function promptShoe(shoes: Shoe[]): Promise<Shoe | null> {
   const rubber = await askWithSuggestions("Rubber", rubbers);
   const asymmetry = await askChoice("Asymmetry", Object.values(Asymmetry));
   const downturn = await askChoice("Downturn", Object.values(Downturn));
+  const volume = await askChoice("Volume", Object.values(Volume));
   const year = await askNumber("Release year", {
     integer: true,
     min: MIN_YEAR,
@@ -198,7 +199,7 @@ async function promptShoe(shoes: Shoe[]): Promise<Shoe | null> {
     max: 10_000,
   });
 
-  return { name, brand, rubber, asymmetry, downturn, year, price };
+  return { name, brand, rubber, asymmetry, downturn, volume, year, price };
 }
 
 async function confirm(question: string, defaultYes = true): Promise<boolean> {
