@@ -43,5 +43,158 @@
     "downturn": "Aggressive",
     "year": 2021,
     "price": 170
+  },
+  {
+    "name": "Kubo",
+    "brand": "La Sportiva",
+    "rubber": "Vibram XS Edge",
+    "asymmetry": "Moderate",
+    "downturn": "Moderate",
+    "year": 2021,
+    "price": 169
+  },
+  {
+    "name": "HyperEZ",
+    "brand": "La Sportiva",
+    "rubber": "FriXion White (XF 2.0)",
+    "asymmetry": "Low",
+    "downturn": "Flat",
+    "year": 2026,
+    "price": 119
+  },
+  {
+    "name": "Kubo Women's",
+    "brand": "La Sportiva",
+    "rubber": "Vibram XS Grip 2",
+    "asymmetry": "Moderate",
+    "downturn": "Moderate",
+    "year": 2021,
+    "price": 169
+  },
+  {
+    "name": "Skwama",
+    "brand": "La Sportiva",
+    "rubber": "Vibram XS Grip 2",
+    "asymmetry": "Moderate",
+    "downturn": "Aggressive",
+    "year": 2016,
+    "price": 219
+  },
+  {
+    "name": "TC Pro",
+    "brand": "La Sportiva",
+    "rubber": "Vibram XS Edge",
+    "asymmetry": "Moderate",
+    "downturn": "Flat",
+    "year": 2010,
+    "price": 239
+  },
+  {
+    "name": "Finale",
+    "brand": "La Sportiva",
+    "rubber": "Vibram XS Edge",
+    "asymmetry": "Moderate",
+    "downturn": "Flat",
+    "year": 2022,
+    "price": 139
+  },
+  {
+    "name": "Katana Lace",
+    "brand": "La Sportiva",
+    "rubber": "Vibram XS Edge",
+    "asymmetry": "Moderate",
+    "downturn": "Moderate",
+    "year": 2010,
+    "price": 239
+  },
+  {
+    "name": "Solution Comp",
+    "brand": "La Sportiva",
+    "rubber": "Vibram XS Grip 2",
+    "asymmetry": "High",
+    "downturn": "Aggressive",
+    "year": 2020,
+    "price": 229
+  },
+  {
+    "name": "Ondra Comp",
+    "brand": "La Sportiva",
+    "rubber": "Vibram XS Grip 2",
+    "asymmetry": "High",
+    "downturn": "Aggressive",
+    "year": 2024,
+    "price": 239
+  },
+  {
+    "name": "Mandala",
+    "brand": "La Sportiva",
+    "rubber": "Vibram XS Grip 2",
+    "asymmetry": "High",
+    "downturn": "Aggressive",
+    "year": 2024,
+    "price": 229
+  },
+  {
+    "name": "Mantra",
+    "brand": "La Sportiva",
+    "rubber": "Vibram XS Grip 2",
+    "asymmetry": "High",
+    "downturn": "Aggressive",
+    "year": 1999,
+    "price": 189
+  },
+  {
+    "name": "Mythos Eco",
+    "brand": "La Sportiva",
+    "rubber": "La Sportiva ECO",
+    "asymmetry": "Low",
+    "downturn": "Flat",
+    "year": 2017,
+    "price": 179
+  },
+  {
+    "name": "Theory",
+    "brand": "La Sportiva",
+    "rubber": "Vibram XS Grip 2",
+    "asymmetry": "High",
+    "downturn": "Aggressive",
+    "year": 2020,
+    "price": 219
+  },
+  {
+    "name": "Miura VS",
+    "brand": "La Sportiva",
+    "rubber": "Vibram XS Edge",
+    "asymmetry": "High",
+    "downturn": "Moderate",
+    "year": 2008,
+    "price": 219
+  },
+  {
+    "name": "Skwama Lite",
+    "brand": "La Sportiva",
+    "rubber": "FriXion Black",
+    "asymmetry": "Moderate",
+    "downturn": "Moderate",
+    "year": 2026,
+    "price": 159
+  },
+  {
+    "name": "Otaki",
+    "brand": "La Sportiva",
+    "rubber": "Vibram XS Edge",
+    "asymmetry": "Moderate",
+    "downturn": "Moderate",
+    "year": 2016,
+    "price": 229
+  },
+  {
+    "name": "Veloce V",
+    "brand": "Scarpa",
+    "rubber": "Scarpa S-72",
+    "asymmetry": "Moderate",
+    "downturn": "Moderate",
+    "year": 2026,
+    "price": 169
   }
 ]
