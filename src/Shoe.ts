@@ -21,6 +21,13 @@ export const Volume = {
 } as const;
 export type Volume = (typeof Volume)[keyof typeof Volume];
 
+export const Closure = {
+  Laces: "Laces",
+  Velcro: "Velcro",
+  Slipper: "Slipper",
+} as const;
+export type Closure = (typeof Closure)[keyof typeof Closure];
+
 export type Shoe = {
   name: string;
   brand: string;
@@ -28,6 +35,7 @@ export type Shoe = {
   asymmetry: Asymmetry;
   downturn: Downturn;
   volume: Volume;
+  closure: Closure;
   year: number;
   price: number;
 };
@@ -39,6 +47,7 @@ export function getRandomShoe(): Shoe {
     volume: shoeData.volume as Volume,
     asymmetry: shoeData.asymmetry as Asymmetry,
     downturn: shoeData.downturn as Downturn,
+    closure: shoeData.closure as Closure
   };
 }
 
@@ -51,6 +60,7 @@ export function getAllShoes(): Shoe[] {
       volume: shoe.volume as Volume,
       asymmetry: shoe.asymmetry as Asymmetry,
       downturn: shoe.downturn as Downturn,
+      closure: shoe.closure as Closure
     });
   });
 
