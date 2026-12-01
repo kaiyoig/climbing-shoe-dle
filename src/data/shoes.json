@@ -218,5 +218,245 @@
     "volume": "Normal",
     "year": 2026,
     "price": 169
+  },
+  {
+    "name": "Cobra 4:99",
+    "brand": "La Sportiva",
+    "rubber": "Vibram XS Grip 2",
+    "asymmetry": "Low",
+    "downturn": "Flat",
+    "volume": "N/A",
+    "year": 2021,
+    "price": 179
+  },
+  {
+    "name": "Cobra ECO",
+    "brand": "La Sportiva",
+    "rubber": "FriXion ECO",
+    "asymmetry": "Low",
+    "downturn": "Flat",
+    "volume": "N/A",
+    "year": 2018,
+    "price": 59.6
+  },
+  {
+    "name": "Finale Women's",
+    "brand": "La Sportiva",
+    "rubber": "Vibram XS Edge",
+    "asymmetry": "Moderate",
+    "downturn": "Flat",
+    "volume": "LV",
+    "year": 2022,
+    "price": 139
+  },
+  {
+    "name": "Futura",
+    "brand": "La Sportiva",
+    "rubber": "Vibram XS Grip 2",
+    "asymmetry": "High",
+    "downturn": "Aggressive",
+    "volume": "N/A",
+    "year": 2012,
+    "price": 219
+  },
+  {
+    "name": "Genius",
+    "brand": "La Sportiva",
+    "rubber": "Vibram XS Grip 2",
+    "asymmetry": "High",
+    "downturn": "Aggressive",
+    "volume": "N/A",
+    "year": 2014,
+    "price": 239
+  },
+  {
+    "name": "Gripit",
+    "brand": "La Sportiva",
+    "rubber": "FriXion White",
+    "asymmetry": "Low",
+    "downturn": "Flat",
+    "volume": "N/A",
+    "year": 2017,
+    "price": 109
+  },
+  {
+    "name": "Katana",
+    "brand": "La Sportiva",
+    "rubber": "Vibram XS Edge",
+    "asymmetry": "Moderate",
+    "downturn": "Moderate",
+    "volume": "Normal",
+    "year": 2002,
+    "price": 209
+  },
+  {
+    "name": "Katana Women's",
+    "brand": "La Sportiva",
+    "rubber": "Vibram XS Edge",
+    "asymmetry": "Moderate",
+    "downturn": "Moderate",
+    "volume": "LV",
+    "year": 2002,
+    "price": 209
+  },
+  {
+    "name": "Katana Lace Women's",
+    "brand": "La Sportiva",
+    "rubber": "Vibram XS Edge",
+    "asymmetry": "Moderate",
+    "downturn": "Moderate",
+    "volume": "LV",
+    "year": 2010,
+    "price": 239
+  },
+  {
+    "name": "Miura",
+    "brand": "La Sportiva",
+    "rubber": "Vibram XS Edge",
+    "asymmetry": "Moderate",
+    "downturn": "Moderate",
+    "volume": "Normal",
+    "year": 1997,
+    "price": 209
+  },
+  {
+    "name": "Miura Women's",
+    "brand": "La Sportiva",
+    "rubber": "Vibram XS Edge",
+    "asymmetry": "Moderate",
+    "downturn": "Moderate",
+    "volume": "LV",
+    "year": 1997,
+    "price": 209
+  },
+  {
+    "name": "Miura VS Women's",
+    "brand": "La Sportiva",
+    "rubber": "Vibram XS Edge",
+    "asymmetry": "Moderate",
+    "downturn": "Moderate",
+    "volume": "LV",
+    "year": 2008,
+    "price": 219
+  },
+  {
+    "name": "Mythos Eco Women's",
+    "brand": "La Sportiva",
+    "rubber": "La Sportiva ECO",
+    "asymmetry": "Low",
+    "downturn": "Flat",
+    "volume": "LV",
+    "year": 2017,
+    "price": 179
+  },
+  {
+    "name": "Otaki Women's",
+    "brand": "La Sportiva",
+    "rubber": "Vibram XS Grip 2",
+    "asymmetry": "Moderate",
+    "downturn": "Moderate",
+    "volume": "LV",
+    "year": 2016,
+    "price": 229
+  },
+  {
+    "name": "Skwama Lite Women's",
+    "brand": "La Sportiva",
+    "rubber": "FriXion Black",
+    "asymmetry": "Moderate",
+    "downturn": "Moderate",
+    "volume": "LV",
+    "year": 2026,
+    "price": 159
+  },
+  {
+    "name": "Skwama Women's",
+    "brand": "La Sportiva",
+    "rubber": "Vibram XS Grip 2",
+    "asymmetry": "Moderate",
+    "downturn": "Aggressive",
+    "volume": "LV",
+    "year": 2016,
+    "price": 219
+  },
+  {
+    "name": "Solution Comp Women's",
+    "brand": "La Sportiva",
+    "rubber": "Vibram XS Grip 2",
+    "asymmetry": "High",
+    "downturn": "Aggressive",
+    "volume": "LV",
+    "year": 2020,
+    "price": 229
+  },
+  {
+    "name": "Solution Women's",
+    "brand": "La Sportiva",
+    "rubber": "Vibram XS Grip 2",
+    "asymmetry": "High",
+    "downturn": "Aggressive",
+    "volume": "LV",
+    "year": 2007,
+    "price": 219
+  },
+  {
+    "name": "Tarantula",
+    "brand": "La Sportiva",
+    "rubber": "FriXion RS",
+    "asymmetry": "Low",
+    "downturn": "Flat",
+    "volume": "Normal",
+    "year": 2011,
+    "price": 119
+  },
+  {
+    "name": "Tarantula Boulder",
+    "brand": "La Sportiva",
+    "rubber": "FriXion RS",
+    "asymmetry": "Low",
+    "downturn": "Flat",
+    "volume": "Normal",
+    "year": 2022,
+    "price": 129
+  },
+  {
+    "name": "Tarantula Boulder Women's",
+    "brand": "La Sportiva",
+    "rubber": "FriXion RS",
+    "asymmetry": "Low",
+    "downturn": "Flat",
+    "volume": "LV",
+    "year": 2022,
+    "price": 129
+  },
+  {
+    "name": "Tarantula Women's",
+    "brand": "La Sportiva",
+    "rubber": "FriXion RS",
+    "asymmetry": "Low",
+    "downturn": "Flat",
+    "volume": "LV",
+    "year": 2011,
+    "price": 119
+  },
+  {
+    "name": "Tarantulace Women's",
+    "brand": "La Sportiva",
+    "rubber": "FriXion RS",
+    "asymmetry": "Low",
+    "downturn": "Flat",
+    "volume": "LV",
+    "year": 2011,
+    "price": 99
+  },
+  {
+    "name": "Theory Women's",
+    "brand": "La Sportiva",
+    "rubber": "Vibram XS Grip 2",
+    "asymmetry": "High",
+    "downturn": "Aggressive",
+    "volume": "LV",
+    "year": 2020,
+    "price": 219
   }
 ]
