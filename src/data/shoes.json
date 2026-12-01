@@ -458,5 +458,85 @@
     "volume": "LV",
     "year": 2020,
     "price": 219
+  },
+  {
+    "name": "Veloce V LV",
+    "brand": "Scarpa",
+    "rubber": "Scarpa S-72",
+    "asymmetry": "Moderate",
+    "downturn": "Moderate",
+    "volume": "LV",
+    "year": 2026,
+    "price": 169
+  },
+  {
+    "name": "Arpia V",
+    "brand": "Scarpa",
+    "rubber": "Vibram XS Grip 2",
+    "asymmetry": "Moderate",
+    "downturn": "Moderate",
+    "volume": "Normal",
+    "year": 2024,
+    "price": 179
+  },
+  {
+    "name": "Arpia V LV",
+    "brand": "Scarpa",
+    "rubber": "Vibram XS Grip 2",
+    "asymmetry": "Moderate",
+    "downturn": "Moderate",
+    "volume": "LV",
+    "year": 2024,
+    "price": 179
+  },
+  {
+    "name": "Blackbird",
+    "brand": "Scarpa",
+    "rubber": "Vibram XS Grip 2",
+    "asymmetry": "Moderate",
+    "downturn": "Moderate",
+    "volume": "N/A",
+    "year": 2026,
+    "price": 289
+  },
+  {
+    "name": "Boostic R",
+    "brand": "Scarpa",
+    "rubber": "Vibram XS Edge",
+    "asymmetry": "High",
+    "downturn": "Aggressive",
+    "volume": "N/A",
+    "year": 2025,
+    "price": 229
+  },
+  {
+    "name": "Chimera",
+    "brand": "Scarpa",
+    "rubber": "Vibram XS Grip 2",
+    "asymmetry": "High",
+    "downturn": "Aggressive",
+    "volume": "N/A",
+    "year": 2016,
+    "price": 229
+  },
+  {
+    "name": "Drago LV",
+    "brand": "Scarpa",
+    "rubber": "Vibram XS Grip 2",
+    "asymmetry": "High",
+    "downturn": "Aggressive",
+    "volume": "LV",
+    "year": 2020,
+    "price": 229
+  },
+  {
+    "name": "Drago XT",
+    "brand": "Scarpa",
+    "rubber": "Vibram XS Grip 2",
+    "asymmetry": "High",
+    "downturn": "Aggressive",
+    "volume": "N/A",
+    "year": 2025,
+    "price": 239
   }
 ]
