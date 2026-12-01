@@ -1,4 +1,4 @@
-# The Climbing Shoedle v0.0.2
+# The Climbing Shoedle v0.0.3
 
 Wordle but climbing shoes
 
