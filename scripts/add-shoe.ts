@@ -4,7 +4,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { createInterface } from "node:readline/promises";
 import { stdin, stdout } from "node:process";
-import { Asymmetry, Downturn, type Shoe } from "../src/shoe.ts";
+import { Asymmetry, Downturn, type Shoe } from "../src/Shoe.ts";
 
 const SHOES_PATH = new URL("../src/data/shoes.json", import.meta.url);
 const MIN_YEAR = 1900;

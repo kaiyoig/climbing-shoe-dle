@@ -1,4 +1,4 @@
-import data from "./data/shoes.json";
+import data from "./data/shoes.json" with { type: "json" };
 
 export const Asymmetry = {
   Low: "Low",
