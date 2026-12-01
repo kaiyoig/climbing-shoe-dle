@@ -5,6 +5,7 @@
     "rubber": "Vibram XS Grip 2",
     "asymmetry": "High",
     "downturn": "Aggressive",
+    "volume": "Normal",
     "year": 2007,
     "price": 219
   },
@@ -14,6 +15,7 @@
     "rubber": "Vibram XS Grip 2",
     "asymmetry": "High",
     "downturn": "Aggressive",
+    "volume": "Normal",
     "year": 2016,
     "price": 229
   },
@@ -23,6 +25,7 @@
     "rubber": "FriXion RS",
     "asymmetry": "Low",
     "downturn": "Flat",
+    "volume": "Normal",
     "year": 2011,
     "price": 99
   },
@@ -32,6 +35,7 @@
     "rubber": "Xtreme Friction",
     "asymmetry": "High",
     "downturn": "Aggressive",
+    "volume": "Normal",
     "year": 2022,
     "price": 179
   },
@@ -41,6 +45,7 @@
     "rubber": "Stealth C4",
     "asymmetry": "Moderate",
     "downturn": "Aggressive",
+    "volume": "N/A",
     "year": 2021,
     "price": 170
   },
@@ -50,6 +55,7 @@
     "rubber": "Vibram XS Edge",
     "asymmetry": "Moderate",
     "downturn": "Moderate",
+    "volume": "Normal",
     "year": 2021,
     "price": 169
   },
@@ -59,6 +65,7 @@
     "rubber": "FriXion White (XF 2.0)",
     "asymmetry": "Low",
     "downturn": "Flat",
+    "volume": "N/A",
     "year": 2026,
     "price": 119
   },
@@ -68,6 +75,7 @@
     "rubber": "Vibram XS Grip 2",
     "asymmetry": "Moderate",
     "downturn": "Moderate",
+    "volume": "LV",
     "year": 2021,
     "price": 169
   },
@@ -77,6 +85,7 @@
     "rubber": "Vibram XS Grip 2",
     "asymmetry": "Moderate",
     "downturn": "Aggressive",
+    "volume": "Normal",
     "year": 2016,
     "price": 219
   },
@@ -86,6 +95,7 @@
     "rubber": "Vibram XS Edge",
     "asymmetry": "Moderate",
     "downturn": "Flat",
+    "volume": "N/A",
     "year": 2010,
     "price": 239
   },
@@ -95,6 +105,7 @@
     "rubber": "Vibram XS Edge",
     "asymmetry": "Moderate",
     "downturn": "Flat",
+    "volume": "Normal",
     "year": 2022,
     "price": 139
   },
@@ -104,6 +115,7 @@
     "rubber": "Vibram XS Edge",
     "asymmetry": "Moderate",
     "downturn": "Moderate",
+    "volume": "Normal",
     "year": 2010,
     "price": 239
   },
@@ -113,6 +125,7 @@
     "rubber": "Vibram XS Grip 2",
     "asymmetry": "High",
     "downturn": "Aggressive",
+    "volume": "Normal",
     "year": 2020,
     "price": 229
   },
@@ -122,6 +135,7 @@
     "rubber": "Vibram XS Grip 2",
     "asymmetry": "High",
     "downturn": "Aggressive",
+    "volume": "N/A",
     "year": 2024,
     "price": 239
   },
@@ -131,6 +145,7 @@
     "rubber": "Vibram XS Grip 2",
     "asymmetry": "High",
     "downturn": "Aggressive",
+    "volume": "N/A",
     "year": 2024,
     "price": 229
   },
@@ -140,6 +155,7 @@
     "rubber": "Vibram XS Grip 2",
     "asymmetry": "High",
     "downturn": "Aggressive",
+    "volume": "N/A",
     "year": 1999,
     "price": 189
   },
@@ -149,6 +165,7 @@
     "rubber": "La Sportiva ECO",
     "asymmetry": "Low",
     "downturn": "Flat",
+    "volume": "Normal",
     "year": 2017,
     "price": 179
   },
@@ -158,6 +175,7 @@
     "rubber": "Vibram XS Grip 2",
     "asymmetry": "High",
     "downturn": "Aggressive",
+    "volume": "Normal",
     "year": 2020,
     "price": 219
   },
@@ -167,6 +185,7 @@
     "rubber": "Vibram XS Edge",
     "asymmetry": "High",
     "downturn": "Moderate",
+    "volume": "Normal",
     "year": 2008,
     "price": 219
   },
@@ -176,6 +195,7 @@
     "rubber": "FriXion Black",
     "asymmetry": "Moderate",
     "downturn": "Moderate",
+    "volume": "Normal",
     "year": 2026,
     "price": 159
   },
@@ -185,6 +205,7 @@
     "rubber": "Vibram XS Edge",
     "asymmetry": "Moderate",
     "downturn": "Moderate",
+    "volume": "Normal",
     "year": 2016,
     "price": 229
   },
@@ -194,6 +215,7 @@
     "rubber": "Scarpa S-72",
     "asymmetry": "Moderate",
     "downturn": "Moderate",
+    "volume": "Normal",
     "year": 2026,
     "price": 169
   }
