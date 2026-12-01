@@ -1,6 +1,6 @@
-## Project Overview
+### The Climbing Shoedle v0.0.1
 
-Wordle but like climbing shoes (so more like stuff like genshindle)
+Wordle but climbing shoes
 
 Guess a shoe, then the following information is given to you:
 
@@ -12,15 +12,7 @@ Downturn (higher or lower) (either flat, moderate, or aggressive)
 Year of release (higher or lower)
 Price (higher or lower)
 
-Lowkey collecting this information will be a pretty difficult part of the project, I don't think I can just scrape it easily tbh
+Five tries to get the shoe!
 
-## Features to work on
-
-# Basic Functionality
-- Maybe only a small set of shoes for now
-- Some kind of autocorrect? or maybe it can be a drop down menu instead like the genshindle to make things easier
-
-## design stuff
-
-Frontend - leave it to claude
-- Basically model it after the genshindle website, i think that looks fine
+## Goals for v0.0.2
+- add support for women's / LV models of shoes (no way to distinguish using information rn), maybe an additional field?
