@@ -6,6 +6,7 @@
     "asymmetry": "High",
     "downturn": "Aggressive",
     "volume": "Normal",
+    "closure": "Velcro",
     "year": 2007,
     "price": 219
   },
@@ -16,6 +17,7 @@
     "asymmetry": "High",
     "downturn": "Aggressive",
     "volume": "Normal",
+    "closure": "Velcro",
     "year": 2016,
     "price": 229
   },
@@ -26,6 +28,7 @@
     "asymmetry": "Low",
     "downturn": "Flat",
     "volume": "Normal",
+    "closure": "Laces",
     "year": 2011,
     "price": 99
   },
@@ -36,6 +39,7 @@
     "asymmetry": "High",
     "downturn": "Aggressive",
     "volume": "Normal",
+    "closure": "Velcro",
     "year": 2022,
     "price": 179
   },
@@ -46,6 +50,7 @@
     "asymmetry": "Moderate",
     "downturn": "Aggressive",
     "volume": "N/A",
+    "closure": "Velcro",
     "year": 2021,
     "price": 170
   },
@@ -56,6 +61,7 @@
     "asymmetry": "Moderate",
     "downturn": "Moderate",
     "volume": "Normal",
+    "closure": "Velcro",
     "year": 2021,
     "price": 169
   },
@@ -66,6 +72,7 @@
     "asymmetry": "Low",
     "downturn": "Flat",
     "volume": "N/A",
+    "closure": "Velcro",
     "year": 2026,
     "price": 119
   },
@@ -76,6 +83,7 @@
     "asymmetry": "Moderate",
     "downturn": "Moderate",
     "volume": "LV",
+    "closure": "Velcro",
     "year": 2021,
     "price": 169
   },
@@ -86,6 +94,7 @@
     "asymmetry": "Moderate",
     "downturn": "Aggressive",
     "volume": "Normal",
+    "closure": "Velcro",
     "year": 2016,
     "price": 219
   },
@@ -96,6 +105,7 @@
     "asymmetry": "Moderate",
     "downturn": "Flat",
     "volume": "N/A",
+    "closure": "Laces",
     "year": 2010,
     "price": 239
   },
@@ -106,6 +116,7 @@
     "asymmetry": "Moderate",
     "downturn": "Flat",
     "volume": "Normal",
+    "closure": "Laces",
     "year": 2022,
     "price": 139
   },
@@ -116,6 +127,7 @@
     "asymmetry": "Moderate",
     "downturn": "Moderate",
     "volume": "Normal",
+    "closure": "Laces",
     "year": 2010,
     "price": 239
   },
@@ -126,6 +138,7 @@
     "asymmetry": "High",
     "downturn": "Aggressive",
     "volume": "Normal",
+    "closure": "Velcro",
     "year": 2020,
     "price": 229
   },
@@ -136,6 +149,7 @@
     "asymmetry": "High",
     "downturn": "Aggressive",
     "volume": "N/A",
+    "closure": "Velcro",
     "year": 2024,
     "price": 239
   },
@@ -146,6 +160,7 @@
     "asymmetry": "High",
     "downturn": "Aggressive",
     "volume": "N/A",
+    "closure": "Velcro",
     "year": 2024,
     "price": 229
   },
@@ -156,6 +171,7 @@
     "asymmetry": "High",
     "downturn": "Aggressive",
     "volume": "N/A",
+    "closure": "Slipper",
     "year": 1999,
     "price": 189
   },
@@ -166,6 +182,7 @@
     "asymmetry": "Low",
     "downturn": "Flat",
     "volume": "Normal",
+    "closure": "Laces",
     "year": 2017,
     "price": 179
   },
@@ -176,6 +193,7 @@
     "asymmetry": "High",
     "downturn": "Aggressive",
     "volume": "Normal",
+    "closure": "Velcro",
     "year": 2020,
     "price": 219
   },
@@ -186,6 +204,7 @@
     "asymmetry": "High",
     "downturn": "Moderate",
     "volume": "Normal",
+    "closure": "Velcro",
     "year": 2008,
     "price": 219
   },
@@ -196,6 +215,7 @@
     "asymmetry": "Moderate",
     "downturn": "Moderate",
     "volume": "Normal",
+    "closure": "Velcro",
     "year": 2026,
     "price": 159
   },
@@ -206,6 +226,7 @@
     "asymmetry": "Moderate",
     "downturn": "Moderate",
     "volume": "Normal",
+    "closure": "Velcro",
     "year": 2016,
     "price": 229
   },
@@ -216,6 +237,7 @@
     "asymmetry": "Moderate",
     "downturn": "Moderate",
     "volume": "Normal",
+    "closure": "Velcro",
     "year": 2026,
     "price": 169
   },
@@ -226,6 +248,7 @@
     "asymmetry": "Low",
     "downturn": "Flat",
     "volume": "N/A",
+    "closure": "Slipper",
     "year": 2021,
     "price": 179
   },
@@ -236,6 +259,7 @@
     "asymmetry": "Low",
     "downturn": "Flat",
     "volume": "N/A",
+    "closure": "Slipper",
     "year": 2018,
     "price": 59.6
   },
@@ -246,6 +270,7 @@
     "asymmetry": "Moderate",
     "downturn": "Flat",
     "volume": "LV",
+    "closure": "Laces",
     "year": 2022,
     "price": 139
   },
@@ -256,6 +281,7 @@
     "asymmetry": "High",
     "downturn": "Aggressive",
     "volume": "N/A",
+    "closure": "Velcro",
     "year": 2012,
     "price": 219
   },
@@ -266,6 +292,7 @@
     "asymmetry": "High",
     "downturn": "Aggressive",
     "volume": "N/A",
+    "closure": "Laces",
     "year": 2014,
     "price": 239
   },
@@ -276,6 +303,7 @@
     "asymmetry": "Low",
     "downturn": "Flat",
     "volume": "N/A",
+    "closure": "Velcro",
     "year": 2017,
     "price": 109
   },
@@ -286,6 +314,7 @@
     "asymmetry": "Moderate",
     "downturn": "Moderate",
     "volume": "Normal",
+    "closure": "Velcro",
     "year": 2002,
     "price": 209
   },
@@ -296,6 +325,7 @@
     "asymmetry": "Moderate",
     "downturn": "Moderate",
     "volume": "LV",
+    "closure": "Velcro",
     "year": 2002,
     "price": 209
   },
@@ -306,6 +336,7 @@
     "asymmetry": "Moderate",
     "downturn": "Moderate",
     "volume": "LV",
+    "closure": "Laces",
     "year": 2010,
     "price": 239
   },
@@ -316,6 +347,7 @@
     "asymmetry": "Moderate",
     "downturn": "Moderate",
     "volume": "Normal",
+    "closure": "Laces",
     "year": 1997,
     "price": 209
   },
@@ -326,6 +358,7 @@
     "asymmetry": "Moderate",
     "downturn": "Moderate",
     "volume": "LV",
+    "closure": "Laces",
     "year": 1997,
     "price": 209
   },
@@ -336,6 +369,7 @@
     "asymmetry": "Moderate",
     "downturn": "Moderate",
     "volume": "LV",
+    "closure": "Velcro",
     "year": 2008,
     "price": 219
   },
@@ -346,6 +380,7 @@
     "asymmetry": "Low",
     "downturn": "Flat",
     "volume": "LV",
+    "closure": "Laces",
     "year": 2017,
     "price": 179
   },
@@ -356,6 +391,7 @@
     "asymmetry": "Moderate",
     "downturn": "Moderate",
     "volume": "LV",
+    "closure": "Velcro",
     "year": 2016,
     "price": 229
   },
@@ -366,6 +402,7 @@
     "asymmetry": "Moderate",
     "downturn": "Moderate",
     "volume": "LV",
+    "closure": "Velcro",
     "year": 2026,
     "price": 159
   },
@@ -376,6 +413,7 @@
     "asymmetry": "Moderate",
     "downturn": "Aggressive",
     "volume": "LV",
+    "closure": "Velcro",
     "year": 2016,
     "price": 219
   },
@@ -386,6 +424,7 @@
     "asymmetry": "High",
     "downturn": "Aggressive",
     "volume": "LV",
+    "closure": "Velcro",
     "year": 2020,
     "price": 229
   },
@@ -396,6 +435,7 @@
     "asymmetry": "High",
     "downturn": "Aggressive",
     "volume": "LV",
+    "closure": "Velcro",
     "year": 2007,
     "price": 219
   },
@@ -406,6 +446,7 @@
     "asymmetry": "Low",
     "downturn": "Flat",
     "volume": "Normal",
+    "closure": "Velcro",
     "year": 2011,
     "price": 119
   },
@@ -416,6 +457,7 @@
     "asymmetry": "Low",
     "downturn": "Flat",
     "volume": "Normal",
+    "closure": "Velcro",
     "year": 2022,
     "price": 129
   },
@@ -426,6 +468,7 @@
     "asymmetry": "Low",
     "downturn": "Flat",
     "volume": "LV",
+    "closure": "Velcro",
     "year": 2022,
     "price": 129
   },
@@ -436,6 +479,7 @@
     "asymmetry": "Low",
     "downturn": "Flat",
     "volume": "LV",
+    "closure": "Velcro",
     "year": 2011,
     "price": 119
   },
@@ -446,6 +490,7 @@
     "asymmetry": "Low",
     "downturn": "Flat",
     "volume": "LV",
+    "closure": "Laces",
     "year": 2011,
     "price": 99
   },
@@ -456,6 +501,7 @@
     "asymmetry": "High",
     "downturn": "Aggressive",
     "volume": "LV",
+    "closure": "Velcro",
     "year": 2020,
     "price": 219
   },
@@ -466,6 +512,7 @@
     "asymmetry": "Moderate",
     "downturn": "Moderate",
     "volume": "LV",
+    "closure": "Velcro",
     "year": 2026,
     "price": 169
   },
@@ -476,6 +523,7 @@
     "asymmetry": "Moderate",
     "downturn": "Moderate",
     "volume": "Normal",
+    "closure": "Velcro",
     "year": 2024,
     "price": 179
   },
@@ -486,6 +534,7 @@
     "asymmetry": "Moderate",
     "downturn": "Moderate",
     "volume": "LV",
+    "closure": "Velcro",
     "year": 2024,
     "price": 179
   },
@@ -496,6 +545,7 @@
     "asymmetry": "Moderate",
     "downturn": "Moderate",
     "volume": "N/A",
+    "closure": "Velcro",
     "year": 2026,
     "price": 289
   },
@@ -506,6 +556,7 @@
     "asymmetry": "High",
     "downturn": "Aggressive",
     "volume": "N/A",
+    "closure": "Velcro",
     "year": 2025,
     "price": 229
   },
@@ -516,6 +567,7 @@
     "asymmetry": "High",
     "downturn": "Aggressive",
     "volume": "N/A",
+    "closure": "Laces",
     "year": 2016,
     "price": 229
   },
@@ -526,6 +578,7 @@
     "asymmetry": "High",
     "downturn": "Aggressive",
     "volume": "LV",
+    "closure": "Velcro",
     "year": 2020,
     "price": 229
   },
@@ -536,6 +589,7 @@
     "asymmetry": "High",
     "downturn": "Aggressive",
     "volume": "N/A",
+    "closure": "Velcro",
     "year": 2025,
     "price": 239
   }
