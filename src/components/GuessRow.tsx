@@ -2,10 +2,10 @@ import type { CSSProperties, ReactNode } from "react";
 import type { Direction, GuessResult, Match } from "../Compare";
 import { ArrowGlyph, AsymmetryGlyph, CheckGlyph, DownturnGlyph } from "./Glyphs";
 
-// On phones the shoe name sits on its own line above seven square tiles.
-// From sm up it becomes a wide first tile in a single row of eight.
+// On phones the shoe name sits on its own line above eight square tiles.
+// From sm up it becomes a wide first tile in a single row of nine.
 export const BOARD_GRID =
-  "grid grid-cols-7 gap-1 sm:gap-1.5 sm:grid-cols-[minmax(0,2.2fr)_repeat(7,minmax(0,1fr))]";
+  "grid grid-cols-8 gap-1 sm:gap-1.5 sm:grid-cols-[minmax(0,2.2fr)_repeat(8,minmax(0,1fr))]";
 
 const TILE_BASE =
   "tile flex aspect-square flex-col items-center justify-center p-0.5 text-center";
@@ -61,7 +61,7 @@ export function GuessRow({ result, won }: { result: GuessResult; won: boolean })
   return (
     <li className={`${BOARD_GRID} ${won ? "row-won" : ""}`}>
       <div
-        className={`tile col-span-7 flex items-baseline gap-1.5 px-0.5 text-sm sm:col-span-1 sm:flex-col sm:items-start sm:justify-center sm:gap-0 sm:px-2.5 sm:text-white ${
+        className={`tile col-span-8 flex items-baseline gap-1.5 px-0.5 text-sm sm:col-span-1 sm:flex-col sm:items-start sm:justify-center sm:gap-0 sm:px-2.5 sm:text-white ${
           named ? "sm:bg-hit" : "sm:bg-miss"
         }`}
       >
@@ -97,8 +97,11 @@ export function GuessRow({ result, won }: { result: GuessResult; won: boolean })
       <Tile index={5} label="Volume" state={result.volume}>
         {shoe.volume}
       </Tile>
+      <Tile index={6} label="Closure" state={result.closure}>
+        {shoe.closure}
+      </Tile>
       <Tile
-        index={6}
+        index={7}
         label="Released"
         state={result.releaseYear}
         hint={{ higher: "answer is newer", lower: "answer is older" }}
@@ -106,7 +109,7 @@ export function GuessRow({ result, won }: { result: GuessResult; won: boolean })
         <span className="text-sm sm:text-base">{shoe.year}</span>
       </Tile>
       <Tile
-        index={7}
+        index={8}
         label="Price"
         state={result.price}
         hint={{ higher: "answer costs more", lower: "answer costs less" }}
@@ -122,9 +125,9 @@ export function EmptyRow({ next }: { next: boolean }) {
   const border = next ? "border-line-strong" : "border-line";
   return (
     <li className={BOARD_GRID} aria-hidden="true">
-      <div className="col-span-7 h-5 sm:hidden" />
+      <div className="col-span-8 h-5 sm:hidden" />
       <div className={`hidden border-2 sm:block ${border}`} />
-      {Array.from({ length: 7 }, (_, i) => (
+      {Array.from({ length: 8 }, (_, i) => (
         <div key={i} className={`aspect-square border-2 ${border}`} />
       ))}
     </li>
@@ -132,7 +135,7 @@ export function EmptyRow({ next }: { next: boolean }) {
 }
 
 export function ColumnHeadings() {
-  const cols = ["Shoe", "Brand", "Rubber", "Asymmetry", "Downturn", "Volume", "Released", "Price"];
+  const cols = ["Shoe", "Brand", "Rubber", "Asymmetry", "Downturn", "Volume", "Closure", "Released", "Price"];
   return (
     <div className={`${BOARD_GRID} condensed pb-1.5 text-xs text-ink-soft`} aria-hidden="true">
       {cols.map((c) => (
