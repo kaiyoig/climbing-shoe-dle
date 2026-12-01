@@ -15,5 +15,7 @@ Price (higher or lower)
 
 Five tries to get the shoe!
 
-## Goals for v0.0.3
-Add lots more shoes
+## Future goals
+- Add lots more shoes
+- Add closure system to list of information
+- Update images for asymmetry / downturn
