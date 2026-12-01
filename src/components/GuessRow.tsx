@@ -2,12 +2,13 @@ import type { CSSProperties, ReactNode } from "react";
 import type { Direction, GuessResult, Match } from "../Compare";
 import { ArrowGlyph, AsymmetryGlyph, CheckGlyph, DownturnGlyph } from "./Glyphs";
 
-// On phones the shoe name sits on its own line above six square tiles.
-// From sm up it becomes a wide first tile in a single row of seven.
+// On phones the shoe name sits on its own line above seven square tiles.
+// From sm up it becomes a wide first tile in a single row of eight.
 export const BOARD_GRID =
-  "grid grid-cols-6 gap-1.5 sm:grid-cols-[minmax(0,2.2fr)_repeat(6,minmax(0,1fr))]";
+  "grid grid-cols-7 gap-1 sm:gap-1.5 sm:grid-cols-[minmax(0,2.2fr)_repeat(7,minmax(0,1fr))]";
 
-const TILE_BASE = "tile flex aspect-square flex-col items-center justify-center p-1 text-center";
+const TILE_BASE =
+  "tile flex aspect-square flex-col items-center justify-center p-0.5 text-center";
 
 type Hint = { higher: string; lower: string };
 
@@ -35,15 +36,15 @@ function Tile({
 
   return (
     <div
-      className={`${TILE_BASE} gap-0.5 text-white ${hit ? "bg-hit" : "bg-miss"}`}
+      className={`${TILE_BASE} gap-0 text-white sm:gap-0.5 ${hit ? "bg-hit" : "bg-miss"}`}
       style={{ "--i": index } as CSSProperties}
       title={`${label}: ${verdict}`}
     >
       <span className="sr-only">{label}: </span>
-      <span className="condensed flex flex-col items-center gap-0.5 text-[11px] leading-[1.1] font-bold sm:text-[13px]">
+      <span className="condensed flex min-h-0 flex-1 flex-col items-center justify-center gap-0.5 text-[10px] leading-none font-bold sm:text-[13px] sm:leading-[1.1]">
         {children}
       </span>
-      <span className="flex h-3.5 items-center">
+      <span className="flex h-3 shrink-0 items-center sm:h-3.5">
         {hit && <CheckGlyph />}
         {state === "higher" && <ArrowGlyph up />}
         {state === "lower" && <ArrowGlyph up={false} />}
@@ -60,7 +61,7 @@ export function GuessRow({ result, won }: { result: GuessResult; won: boolean })
   return (
     <li className={`${BOARD_GRID} ${won ? "row-won" : ""}`}>
       <div
-        className={`tile col-span-6 flex items-baseline gap-1.5 px-0.5 text-sm sm:col-span-1 sm:flex-col sm:items-start sm:justify-center sm:gap-0 sm:px-2.5 sm:text-white ${
+        className={`tile col-span-7 flex items-baseline gap-1.5 px-0.5 text-sm sm:col-span-1 sm:flex-col sm:items-start sm:justify-center sm:gap-0 sm:px-2.5 sm:text-white ${
           named ? "sm:bg-hit" : "sm:bg-miss"
         }`}
       >
@@ -93,8 +94,11 @@ export function GuessRow({ result, won }: { result: GuessResult; won: boolean })
         <DownturnGlyph value={shoe.downturn} />
         {shoe.downturn}
       </Tile>
+      <Tile index={5} label="Volume" state={result.volume}>
+        {shoe.volume}
+      </Tile>
       <Tile
-        index={5}
+        index={6}
         label="Released"
         state={result.releaseYear}
         hint={{ higher: "answer is newer", lower: "answer is older" }}
@@ -102,7 +106,7 @@ export function GuessRow({ result, won }: { result: GuessResult; won: boolean })
         <span className="text-sm sm:text-base">{shoe.year}</span>
       </Tile>
       <Tile
-        index={6}
+        index={7}
         label="Price"
         state={result.price}
         hint={{ higher: "answer costs more", lower: "answer costs less" }}
@@ -118,9 +122,9 @@ export function EmptyRow({ next }: { next: boolean }) {
   const border = next ? "border-line-strong" : "border-line";
   return (
     <li className={BOARD_GRID} aria-hidden="true">
-      <div className="col-span-6 h-5 sm:hidden" />
+      <div className="col-span-7 h-5 sm:hidden" />
       <div className={`hidden border-2 sm:block ${border}`} />
-      {Array.from({ length: 6 }, (_, i) => (
+      {Array.from({ length: 7 }, (_, i) => (
         <div key={i} className={`aspect-square border-2 ${border}`} />
       ))}
     </li>
@@ -128,7 +132,7 @@ export function EmptyRow({ next }: { next: boolean }) {
 }
 
 export function ColumnHeadings() {
-  const cols = ["Shoe", "Brand", "Rubber", "Asymmetry", "Downturn", "Released", "Price"];
+  const cols = ["Shoe", "Brand", "Rubber", "Asymmetry", "Downturn", "Volume", "Released", "Price"];
   return (
     <div className={`${BOARD_GRID} condensed pb-1.5 text-xs text-ink-soft`} aria-hidden="true">
       {cols.map((c) => (
