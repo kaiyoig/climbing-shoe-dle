@@ -10,6 +10,7 @@ export type GuessResult = {
   rubber: Match;
   asymmetry: Direction;
   downturn: Direction;
+  volume: Match;
   releaseYear: Direction;
   price: Direction;
 };
@@ -40,6 +41,7 @@ export function compareShoes(guess: Shoe, answer: Shoe): GuessResult {
       DOWNTURN_RANK.indexOf(guess.downturn),
       DOWNTURN_RANK.indexOf(answer.downturn),
     ),
+    volume: exact(guess.volume, answer.volume),
     releaseYear: direction(guess.year, answer.year),
     price: direction(guess.price, answer.price),
   };
