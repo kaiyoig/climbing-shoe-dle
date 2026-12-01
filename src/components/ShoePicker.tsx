@@ -60,7 +60,7 @@ export function ShoePicker({
 
   return (
     <div className="relative">
-      <label htmlFor={`${listId}-input`} className="mb-1.5 block text-sm font-semibold">
+      <label htmlFor={`${listId}-input`} className="sr-only">
         Pick a shoe to guess
       </label>
       <input
@@ -75,7 +75,7 @@ export function ShoePicker({
         autoComplete="off"
         autoFocus={autoFocus}
         spellCheck={false}
-        placeholder="Search by brand or model"
+        placeholder="Type a shoe or brand"
         value={query}
         onChange={(e) => {
           setQuery(e.target.value);
@@ -86,14 +86,14 @@ export function ShoePicker({
         onClick={() => setOpen(true)}
         onBlur={() => setOpen(false)}
         onKeyDown={onKeyDown}
-        className="sticker w-full border-2 border-ink px-4 py-3 text-lg font-semibold placeholder:font-normal placeholder:text-ink-soft focus-visible:outline-offset-0"
+        className="w-full rounded-md border-2 border-line bg-white px-4 py-3 text-base font-semibold placeholder:font-normal placeholder:text-ink-soft focus:border-ink focus-visible:outline-none"
       />
 
       {open && options.length === 0 && (
-        <p className="sticker absolute inset-x-0 top-full z-10 mt-1 border-2 border-ink px-4 py-3 text-base">
+        <p className="absolute inset-x-0 bottom-full z-10 mb-1.5 rounded-md border border-line bg-white px-4 py-3 text-sm shadow-lg">
           {query
             ? `No shoe matches “${query}”. Try the brand name.`
-            : "You’ve guessed every shoe on the shelf."}
+            : "You’ve guessed every shoe."}
         </p>
       )}
 
@@ -102,7 +102,7 @@ export function ShoePicker({
           id={listId}
           role="listbox"
           aria-label="Shoes"
-          className="sticker absolute inset-x-0 top-full z-10 mt-1 max-h-80 overflow-y-auto border-2 border-ink py-1"
+          className="absolute inset-x-0 bottom-full z-10 mb-1.5 max-h-72 overflow-y-auto rounded-md border border-line bg-white py-1 shadow-lg"
         >
           {options.map((s, i) => (
             <li
@@ -117,7 +117,7 @@ export function ShoePicker({
               }}
               onMouseMove={() => setActive(i)}
               className={`flex cursor-pointer items-baseline gap-2 px-4 py-2 ${
-                i === active ? "bg-kraft/45" : ""
+                i === active ? "bg-[#eceeef]" : ""
               }`}
             >
               <span className="text-base font-bold">{s.name}</span>

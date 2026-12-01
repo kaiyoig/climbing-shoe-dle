@@ -2,9 +2,12 @@ import type { CSSProperties, ReactNode } from "react";
 import type { Direction, GuessResult, Match } from "../Compare";
 import { ArrowGlyph, AsymmetryGlyph, CheckGlyph, DownturnGlyph } from "./Glyphs";
 
-// Shared with the column headings so rows and headings always line up.
-export const ROW_GRID =
-  "lg:grid lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)_minmax(0,1.2fr)_minmax(0,1.05fr)_minmax(0,1.25fr)_minmax(0,0.75fr)_minmax(0,0.75fr)] lg:gap-1.5";
+// On phones the shoe name sits on its own line above six square tiles.
+// From sm up it becomes a wide first tile in a single row of seven.
+export const BOARD_GRID =
+  "grid grid-cols-6 gap-1.5 sm:grid-cols-[minmax(0,2.2fr)_repeat(6,minmax(0,1fr))]";
+
+const TILE_BASE = "tile flex aspect-square flex-col items-center justify-center p-1 text-center";
 
 type Hint = { higher: string; lower: string };
 
@@ -32,17 +35,15 @@ function Tile({
 
   return (
     <div
-      className={`tile relative flex min-h-14 flex-col justify-center rounded-[2px] py-1.5 pr-7 pl-2.5 text-white ${
-        hit ? "bg-hit" : "bg-miss"
-      }`}
+      className={`${TILE_BASE} gap-0.5 text-white ${hit ? "bg-hit" : "bg-miss"}`}
       style={{ "--i": index } as CSSProperties}
       title={`${label}: ${verdict}`}
     >
-      <span className="text-xs text-white/70 lg:sr-only">{label}</span>
-      <span className="condensed flex items-center gap-1.5 text-base leading-tight font-semibold">
+      <span className="sr-only">{label}: </span>
+      <span className="condensed flex flex-col items-center gap-0.5 text-[11px] leading-[1.1] font-bold sm:text-[13px]">
         {children}
       </span>
-      <span className="absolute top-2 right-2 lg:top-1/2 lg:-translate-y-1/2">
+      <span className="flex h-3.5 items-center">
         {hit && <CheckGlyph />}
         {state === "higher" && <ArrowGlyph up />}
         {state === "lower" && <ArrowGlyph up={false} />}
@@ -52,66 +53,76 @@ function Tile({
   );
 }
 
-export function GuessRow({ result }: { result: GuessResult }) {
+export function GuessRow({ result, won }: { result: GuessResult; won: boolean }) {
   const shoe = result.shoeGuessed;
   const named = result.name === "correct";
 
   return (
-    <li className={`box-end p-2 pt-3 pb-3 ${ROW_GRID}`}>
+    <li className={`${BOARD_GRID} ${won ? "row-won" : ""}`}>
       <div
-        className={`sticker mb-1.5 flex flex-col justify-center border-l-[6px] px-3 py-1.5 lg:mb-0 ${
-          named ? "border-hit" : "border-miss"
+        className={`tile col-span-6 flex items-baseline gap-1.5 px-0.5 text-sm sm:col-span-1 sm:flex-col sm:items-start sm:justify-center sm:gap-0 sm:px-2.5 sm:text-white ${
+          named ? "sm:bg-hit" : "sm:bg-miss"
         }`}
       >
-        <span className="text-xs text-ink-soft">{shoe.brand}</span>
-        <span className="text-lg leading-tight font-extrabold">
-          {shoe.name}
-          <span className="sr-only">{named ? ", the answer" : ", not the answer"}</span>
-        </span>
+        <span className="font-bold sm:order-2 sm:text-base sm:leading-tight">{shoe.name}</span>
+        <span className="text-ink-soft sm:order-1 sm:text-xs sm:text-white/80">{shoe.brand}</span>
+        <span className="sr-only">{named ? ", the answer" : ", not the answer"}</span>
       </div>
 
-      <div className="grid grid-cols-3 gap-1.5 lg:contents">
-        <Tile index={0} label="Brand" state={result.brand}>
-          {shoe.brand}
-        </Tile>
-        <Tile index={1} label="Rubber" state={result.rubber}>
-          {shoe.rubber}
-        </Tile>
-        <Tile
-          index={2}
-          label="Asymmetry"
-          state={result.asymmetry}
-          hint={{ higher: "answer is more asymmetric", lower: "answer is less asymmetric" }}
-        >
-          <AsymmetryGlyph value={shoe.asymmetry} />
-          {shoe.asymmetry}
-        </Tile>
-        <Tile
-          index={3}
-          label="Downturn"
-          state={result.downturn}
-          hint={{ higher: "answer is more downturned", lower: "answer is flatter" }}
-        >
-          <DownturnGlyph value={shoe.downturn} />
-          {shoe.downturn}
-        </Tile>
-        <Tile
-          index={4}
-          label="Released"
-          state={result.releaseYear}
-          hint={{ higher: "answer is newer", lower: "answer is older" }}
-        >
-          {shoe.year}
-        </Tile>
-        <Tile
-          index={5}
-          label="Price"
-          state={result.price}
-          hint={{ higher: "answer costs more", lower: "answer costs less" }}
-        >
-          ${shoe.price}
-        </Tile>
-      </div>
+      <Tile index={1} label="Brand" state={result.brand}>
+        {shoe.brand}
+      </Tile>
+      <Tile index={2} label="Rubber" state={result.rubber}>
+        {shoe.rubber}
+      </Tile>
+      <Tile
+        index={3}
+        label="Asymmetry"
+        state={result.asymmetry}
+        hint={{ higher: "answer is more asymmetric", lower: "answer is less asymmetric" }}
+      >
+        <AsymmetryGlyph value={shoe.asymmetry} />
+        {shoe.asymmetry}
+      </Tile>
+      <Tile
+        index={4}
+        label="Downturn"
+        state={result.downturn}
+        hint={{ higher: "answer is more downturned", lower: "answer is flatter" }}
+      >
+        <DownturnGlyph value={shoe.downturn} />
+        {shoe.downturn}
+      </Tile>
+      <Tile
+        index={5}
+        label="Released"
+        state={result.releaseYear}
+        hint={{ higher: "answer is newer", lower: "answer is older" }}
+      >
+        <span className="text-sm sm:text-base">{shoe.year}</span>
+      </Tile>
+      <Tile
+        index={6}
+        label="Price"
+        state={result.price}
+        hint={{ higher: "answer costs more", lower: "answer costs less" }}
+      >
+        <span className="text-sm sm:text-base">${shoe.price}</span>
+      </Tile>
+    </li>
+  );
+}
+
+/** An unused guess: outlined squares, darker for the row you're about to fill. */
+export function EmptyRow({ next }: { next: boolean }) {
+  const border = next ? "border-line-strong" : "border-line";
+  return (
+    <li className={BOARD_GRID} aria-hidden="true">
+      <div className="col-span-6 h-5 sm:hidden" />
+      <div className={`hidden border-2 sm:block ${border}`} />
+      {Array.from({ length: 6 }, (_, i) => (
+        <div key={i} className={`aspect-square border-2 ${border}`} />
+      ))}
     </li>
   );
 }
@@ -119,9 +130,9 @@ export function GuessRow({ result }: { result: GuessResult }) {
 export function ColumnHeadings() {
   const cols = ["Shoe", "Brand", "Rubber", "Asymmetry", "Downturn", "Released", "Price"];
   return (
-    <div className={`hidden px-2 pb-2 text-sm text-ink-soft ${ROW_GRID}`} aria-hidden="true">
+    <div className={`${BOARD_GRID} condensed pb-1.5 text-xs text-ink-soft`} aria-hidden="true">
       {cols.map((c) => (
-        <span key={c} className={c === "Shoe" ? "pl-[18px]" : "pl-2.5"}>
+        <span key={c} className={c === "Shoe" ? "hidden pl-2.5 sm:block" : "text-center"}>
           {c}
         </span>
       ))}
