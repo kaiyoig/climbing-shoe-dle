@@ -18,3 +18,4 @@ Five tries to get the shoe!
 
 ## Future goals
 - Add lots more shoes
+- add daily specific mode. add stats for daily and unlimited modes (e.g., average guesses, winrate %, streak)
