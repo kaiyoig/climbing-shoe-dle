@@ -30,7 +30,7 @@ body {
   }
 }
 
-.condensed {
+@utility condensed {
   font-stretch: 75%;
 }
 
