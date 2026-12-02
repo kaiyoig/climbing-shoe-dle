@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { makeGuess, newGame, type GameState } from "./Game";
-import { getAllShoes, getRandomShoe, type Shoe } from "./Shoe";
+import { type Shoe } from "./Shoe";
+import { getRandomShoe, getAllShoes } from "./GetShoe";
 import { ColumnHeadings, EmptyRow, GuessRow } from "./components/GuessRow";
 import { HelpDialog } from "./components/HelpDialog";
 import { ShoePicker } from "./components/ShoePicker";
