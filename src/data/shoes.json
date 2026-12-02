@@ -922,5 +922,192 @@
     "closure": "Velcro",
     "year": 2020,
     "price": 159
+  },
+  {
+    "name": "D2.ONE HV",
+    "brand": "Mad Rock",
+    "rubber": "Science Friction 3.0",
+    "asymmetry": "High",
+    "downturn": "Aggressive",
+    "volume": "Normal",
+    "closure": "Velcro",
+    "year": 2024,
+    "price": 169
+  },
+  {
+    "name": "D2.ONE LV",
+    "brand": "Mad Rock",
+    "rubber": "Science Friction 3.0",
+    "asymmetry": "High",
+    "downturn": "Aggressive",
+    "volume": "LV",
+    "closure": "Velcro",
+    "year": 2024,
+    "price": 169
+  },
+  {
+    "name": "Drone 2 HV",
+    "brand": "Mad Rock",
+    "rubber": "Science Friction 3.0",
+    "asymmetry": "High",
+    "downturn": "Aggressive",
+    "volume": "Normal",
+    "closure": "Velcro",
+    "year": 2023,
+    "price": 169
+  },
+  {
+    "name": "Drone 2 LV",
+    "brand": "Mad Rock",
+    "rubber": "Science Friction 3.0",
+    "asymmetry": "High",
+    "downturn": "Aggressive",
+    "volume": "LV",
+    "closure": "Velcro",
+    "year": 2023,
+    "price": 169
+  },
+  {
+    "name": "Drone CS LV",
+    "brand": "Mad Rock",
+    "rubber": "Xtreme Friction",
+    "asymmetry": "High",
+    "downturn": "Aggressive",
+    "volume": "LV",
+    "closure": "Velcro",
+    "year": 2022,
+    "price": 179
+  },
+  {
+    "name": "Phoenix",
+    "brand": "Mad Rock",
+    "rubber": "Science Friction 3.0",
+    "asymmetry": "Low",
+    "downturn": "Flat",
+    "volume": "N/A",
+    "closure": "Laces",
+    "year": 2002,
+    "price": 99
+  },
+  {
+    "name": "RedLine Strap",
+    "brand": "Mad Rock",
+    "rubber": "Science Friction 3.0",
+    "asymmetry": "High",
+    "downturn": "Aggressive",
+    "volume": "N/A",
+    "closure": "Velcro",
+    "year": 2020,
+    "price": 169
+  },
+  {
+    "name": "Remora HV",
+    "brand": "Mad Rock",
+    "rubber": "Science Friction 3.0",
+    "asymmetry": "Moderate",
+    "downturn": "Moderate",
+    "volume": "Normal",
+    "closure": "Slipper",
+    "year": 2021,
+    "price": 129
+  },
+  {
+    "name": "Remora LV",
+    "brand": "Mad Rock",
+    "rubber": "Science Friction 3.0",
+    "asymmetry": "Moderate",
+    "downturn": "Moderate",
+    "volume": "LV",
+    "closure": "Slipper",
+    "year": 2021,
+    "price": 129
+  },
+  {
+    "name": "Remora Pro HV",
+    "brand": "Mad Rock",
+    "rubber": "Science Friction 3.0",
+    "asymmetry": "Moderate",
+    "downturn": "Aggressive",
+    "volume": "Normal",
+    "closure": "Velcro",
+    "year": 2025,
+    "price": 179
+  },
+  {
+    "name": "Remora Pro LV",
+    "brand": "Mad Rock",
+    "rubber": "Science Friction 3.0",
+    "asymmetry": "Moderate",
+    "downturn": "Aggressive",
+    "volume": "LV",
+    "closure": "Velcro",
+    "year": 2025,
+    "price": 179
+  },
+  {
+    "name": "Rover",
+    "brand": "Mad Rock",
+    "rubber": "Science Friction 3.0",
+    "asymmetry": "Moderate",
+    "downturn": "Moderate",
+    "volume": "N/A",
+    "closure": "Velcro",
+    "year": 2022,
+    "price": 89
+  },
+  {
+    "name": "Shark 3 HV",
+    "brand": "Mad Rock",
+    "rubber": "Science Friction 3.0",
+    "asymmetry": "Moderate",
+    "downturn": "Moderate",
+    "volume": "Normal",
+    "closure": "Velcro",
+    "year": 2024,
+    "price": 159
+  },
+  {
+    "name": "Shark 3 LV",
+    "brand": "Mad Rock",
+    "rubber": "Science Friction 3.0",
+    "asymmetry": "Moderate",
+    "downturn": "Moderate",
+    "volume": "LV",
+    "closure": "Velcro",
+    "year": 2024,
+    "price": 159
+  },
+  {
+    "name": "Talaria HV",
+    "brand": "Mad Rock",
+    "rubber": "Science Friction 3.0",
+    "asymmetry": "Moderate",
+    "downturn": "Moderate",
+    "volume": "Normal",
+    "closure": "Slipper",
+    "year": 2024,
+    "price": 139
+  },
+  {
+    "name": "Talaria LV",
+    "brand": "Mad Rock",
+    "rubber": "Science Friction 3.0",
+    "asymmetry": "Moderate",
+    "downturn": "Moderate",
+    "volume": "LV",
+    "closure": "Slipper",
+    "year": 2024,
+    "price": 139
+  },
+  {
+    "name": "Villain",
+    "brand": "Mad Rock",
+    "rubber": "Science Friction 3.0",
+    "asymmetry": "High",
+    "downturn": "Aggressive",
+    "volume": "N/A",
+    "closure": "Velcro",
+    "year": 2024,
+    "price": 169
   }
 ]
