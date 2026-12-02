@@ -18,5 +18,3 @@ Five tries to get the shoe!
 
 ## Future goals
 - Add lots more shoes
-- Update images for asymmetry / downturn
-- fix bugs where text is too big -> deforms grid
