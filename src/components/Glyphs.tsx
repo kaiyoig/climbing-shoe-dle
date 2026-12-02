@@ -1,53 +1,84 @@
 import { Asymmetry, Downturn } from "../Shoe";
 
-// Side view of the sole, heel on the left. Flat shoes sit level; downturned
-// shoes arch through the midfoot and hook the toe down.
-const SOLE: Record<Downturn, string> = {
-  [Downturn.Flat]: "M3 15 L37 15",
-  [Downturn.Moderate]: "M3 15 Q20 7 37 15",
-  [Downturn.Aggressive]: "M3 16 Q15 0 37 13",
+// Side view of a shoe, heel on the left. Flat shoes sit level; downturned
+// shoes lift the heel, arch through the midfoot and hook the toe down, while
+// the upper keeps its volume so it still reads as a shoe. `sole` retraces the
+// bottom of `outline` and is drawn heavier, like the rubber.
+const SIDE: Record<Downturn, { outline: string; sole: string }> = {
+  [Downturn.Flat]: {
+    outline:
+      "M4 17 L34 17 Q38 17 38 14.5 Q38 12 31 10.5 L18 7 Q15 4.5 11 4.5 L5.5 5 Q3 5.5 3 8.5 L3 15 Q3 17 4 17 Z",
+    sole: "M4 17 L34 17 Q38 17 38 14.5",
+  },
+  [Downturn.Moderate]: {
+    outline:
+      "M5 15.5 Q19 10 34 17 Q38 18 38 15.5 Q38 13 31 10.5 L19 5 Q16 2.5 12 2.5 L6 3 Q3.5 3.5 3.5 6.5 L3.8 13.5 Q4 15.5 5 15.5 Z",
+    sole: "M5 15.5 Q19 10 34 17 Q38 18 38 15.5",
+  },
+  [Downturn.Aggressive]: {
+    outline:
+      "M7 12.5 Q17 6 31 17 Q35 19.5 37.5 17.5 Q39.5 15 35 11.5 L22 3 Q19 0.5 14.5 0.5 L8.5 1.5 Q5.5 2.5 5.8 5.5 L6 10.5 Q6.2 12.5 7 12.5 Z",
+    sole: "M7 12.5 Q17 6 31 17 Q35 19.5 37.5 17.5",
+  },
 };
 
 export function DownturnGlyph({ value }: { value: Downturn }) {
+  const { outline, sole } = SIDE[value];
   return (
     <svg
-      viewBox="0 0 40 20"
-      className="h-3 w-6 shrink-0 sm:h-3.5 sm:w-7"
-      aria-hidden="true"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={2.5}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d={SOLE[value]} />
-    </svg>
-  );
-}
-
-// Top view of a right shoe. The toe swings toward the big toe as asymmetry rises.
-const SKEW: Record<Asymmetry, number> = {
-  [Asymmetry.Low]: 0,
-  [Asymmetry.Moderate]: 13,
-  [Asymmetry.High]: 26,
-};
-
-export function AsymmetryGlyph({ value }: { value: Asymmetry }) {
-  return (
-    <svg
-      viewBox="-4 0 24 28"
-      className="h-4 w-3.5 shrink-0 sm:h-5 sm:w-4"
+      viewBox="1 -1.5 40 22"
+      className="h-3.5 w-6.5 shrink-0 sm:h-4 sm:w-7.5"
       aria-hidden="true"
       fill="currentColor"
       fillOpacity={0.25}
       stroke="currentColor"
       strokeWidth={2}
+      strokeLinecap="round"
       strokeLinejoin="round"
     >
-      <g transform={`translate(10 26) skewX(${SKEW[value]}) translate(-10 -26)`}>
-        <path d="M10 2 C15 2 16 9 15.5 14 C15 20 14 25 10 25.5 C6 25 5 20 4.5 14 C4 9 5 2 10 2 Z" />
-        <path d="M10 5 V22" strokeWidth={1.5} strokeLinecap="round" />
-      </g>
+      <path d={outline} />
+      <path d={sole} fill="none" strokeWidth={3.5} />
+    </svg>
+  );
+}
+
+// Top view of a right shoe's sole: round heel, pinched arch, wide forefoot.
+// As asymmetry rises the toe swings toward the big toe, and the centre line
+// bends with it.
+const SOLE_PRINT: Record<Asymmetry, { outline: string; axis: string }> = {
+  [Asymmetry.Low]: {
+    outline:
+      "M10 2 C14 2 16 6 16 11 C16 15 14 17 13.5 20 C13 24 12.5 26 10 26 C7.5 26 6.5 24 6.5 21 C6.5 18 5 16 4.5 12 C4 6 6 2 10 2 Z",
+    axis: "M10 23 Q10 12 10 5",
+  },
+  [Asymmetry.Moderate]: {
+    outline:
+      "M7.5 2 C12.5 1.8 16 6 16 11 C16 15 14 17 13.5 20 C13 24 12.5 26 10 26 C7.5 26 6.5 24 6.5 21 C6.5 18 4.7 15.5 4.2 11.5 C3.8 6.5 4.5 2.2 7.5 2 Z",
+    axis: "M10 23 Q10.2 12 7.8 5",
+  },
+  [Asymmetry.High]: {
+    outline:
+      "M5 2.5 C11 1.5 16 6 16 11 C16 15 14 17 13.5 20 C13 24 12.5 26 10 26 C7.5 26 6.5 24 6.5 21 C6.5 18 4.5 15 4 11 C3.6 7 3 3 5 2.5 Z",
+    axis: "M10 23 Q10.5 12 5.6 5.5",
+  },
+};
+
+export function AsymmetryGlyph({ value }: { value: Asymmetry }) {
+  const { outline, axis } = SOLE_PRINT[value];
+  return (
+    <svg
+      viewBox="1.5 0 17 28"
+      className="h-4 w-2.5 shrink-0 sm:h-5 sm:w-3"
+      aria-hidden="true"
+      fill="currentColor"
+      fillOpacity={0.25}
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d={outline} />
+      <path d={axis} fill="none" strokeWidth={1.5} />
     </svg>
   );
 }
