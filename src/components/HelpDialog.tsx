@@ -1,7 +1,14 @@
 import type { ReactNode, RefObject } from "react";
+import type { Mode } from "../App";
 import { ArrowGlyph, CheckGlyph } from "./Glyphs";
 
-function Swatch({ className, children }: { className: string; children: ReactNode }) {
+function Swatch({
+  className,
+  children,
+}: {
+  className: string;
+  children: ReactNode;
+}) {
   return (
     <span
       className={`inline-flex size-8 shrink-0 items-center justify-center text-white ${className}`}
@@ -11,7 +18,13 @@ function Swatch({ className, children }: { className: string; children: ReactNod
   );
 }
 
-export function HelpDialog({ dialogRef }: { dialogRef: RefObject<HTMLDialogElement | null> }) {
+export function HelpDialog({
+  dialogRef,
+  mode,
+}: {
+  dialogRef: RefObject<HTMLDialogElement | null>;
+  mode: Mode;
+}) {
   return (
     <dialog
       ref={dialogRef}
@@ -55,7 +68,8 @@ export function HelpDialog({ dialogRef }: { dialogRef: RefObject<HTMLDialogEleme
             <Swatch className="bg-miss">
               <ArrowGlyph up />
             </Swatch>
-            The mystery shoe is newer, pricier, more asymmetric or more downturned.
+            The mystery shoe is newer, pricier, more asymmetric or more
+            downturned.
           </li>
           <li className="flex items-center gap-3">
             <Swatch className="bg-miss">
@@ -65,7 +79,9 @@ export function HelpDialog({ dialogRef }: { dialogRef: RefObject<HTMLDialogEleme
           </li>
         </ul>
         <p className="mt-5 border-t border-line pt-4 text-sm text-ink-soft">
-          A new shoe is picked each game.
+          {mode === "daily"
+            ? "Daily: everyone gets the same shoe, and a new one is picked each day."
+            : "Unlimited: a new shoe is picked each game."}
         </p>
       </div>
     </dialog>
