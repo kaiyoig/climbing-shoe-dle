@@ -1,18 +1,29 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { makeGuess, newGame, type GameState } from "./Game";
 import { type Shoe } from "./Shoe";
-import { getRandomShoe, getAllShoes } from "./GetShoe";
+import { getRandomShoe, getAllShoes, getDailyShoe } from "./GetShoe";
 import { ColumnHeadings, EmptyRow, GuessRow } from "./components/GuessRow";
 import { HelpDialog } from "./components/HelpDialog";
 import { ShoePicker } from "./components/ShoePicker";
 
 const SEEN_HELP_KEY = "shoedle-seen-help";
 
+export type Mode = "daily" | "unlimited";
+
+const DAILY_HASH = "#/daily";
+const UNLIMITED_HASH = "#/";
+
+const modeFromHash = (): Mode => (window.location.hash === DAILY_HASH ? "daily" : "unlimited");
+
 function App() {
-  const shoes = useMemo(() => getAllShoes(), []);
-  const [game, setGame] = useState<GameState>(() => newGame(getRandomShoe()));
-  const [round, setRound] = useState(0);
+  const [mode, setMode] = useState<Mode>(modeFromHash);
   const helpRef = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    const onHashChange = () => setMode(modeFromHash());
+    window.addEventListener("hashchange", onHashChange);
+    return () => window.removeEventListener("hashchange", onHashChange);
+  }, []);
 
   // Show the rules once, on a player's first visit.
   useEffect(() => {
@@ -20,16 +31,6 @@ function App() {
     localStorage.setItem(SEEN_HELP_KEY, "1");
     helpRef.current?.showModal();
   }, []);
-
-  const onGuess = (shoe: Shoe) => setGame((g) => makeGuess(g, shoe));
-  const playAgain = () => {
-    setGame(newGame(getRandomShoe()));
-    setRound((r) => r + 1);
-  };
-
-  const used = game.guessResults.length;
-  const playing = game.gameStatus === "playing";
-  const emptyRows = Math.max(game.totalGuesses - used, 0);
 
   return (
     <>
@@ -46,47 +47,107 @@ function App() {
             ?
           </button>
         </div>
+        <nav aria-label="Game mode" className="mx-auto flex max-w-[640px] justify-center gap-6">
+          <ModeTab href={DAILY_HASH} current={mode === "daily"}>
+            Daily
+          </ModeTab>
+          <ModeTab href={UNLIMITED_HASH} current={mode === "unlimited"}>
+            Unlimited
+          </ModeTab>
+        </nav>
       </header>
 
-      <main className="mx-auto flex max-w-[640px] flex-col px-4 pt-6 pb-10">
-        <section aria-label="Your guesses">
-          <ColumnHeadings />
-          <ol className="flex flex-col gap-1.5">
-            {game.guessResults.map((r, i) => (
-              <GuessRow
-                key={`${round}-${r.shoeGuessed.brand}-${r.shoeGuessed.name}`}
-                result={r}
-                won={game.gameStatus === "won" && i === used - 1}
-              />
-            ))}
-            {playing &&
-              Array.from({ length: emptyRows }, (_, i) => (
-                <EmptyRow key={`empty-${i}`} next={i === 0} />
-              ))}
-          </ol>
-        </section>
+      {/* Keyed by mode so switching tabs starts that mode fresh. */}
+      <Shoedle key={mode} mode={mode} />
 
-        <section className="mx-auto mt-8 w-full max-w-md" aria-live="polite">
-          {playing ? (
-            <ShoePicker
-              key={round}
-              shoes={shoes}
-              guessed={game.guessResults.map((r) => r.shoeGuessed)}
-              onPick={onGuess}
-              autoFocus={round > 0}
-            />
-          ) : (
-            <Result game={game} onPlayAgain={playAgain} />
-          )}
-        </section>
-      </main>
-
-      <HelpDialog dialogRef={helpRef} />
+      <HelpDialog dialogRef={helpRef} mode={mode} />
     </>
   );
 }
 
-function Result({ game, onPlayAgain }: { game: GameState; onPlayAgain: () => void }) {
+function ModeTab({
+  href,
+  current,
+  children,
+}: {
+  href: string;
+  current: boolean;
+  children: string;
+}) {
+  return (
+    <a
+      href={href}
+      aria-current={current ? "page" : undefined}
+      className={`-mb-px border-b-2 px-1 pb-2 text-base font-bold ${
+        current ? "border-ink text-ink" : "border-transparent text-ink-soft hover:text-ink"
+      }`}
+    >
+      {children}
+    </a>
+  );
+}
+
+function Shoedle({ mode }: { mode: Mode }) {
+  const getShoe = mode === "daily" ? getDailyShoe : getRandomShoe;
+  const shoes = useMemo(() => getAllShoes(), []);
+  const [game, setGame] = useState<GameState>(() => newGame(getShoe()));
+  const [round, setRound] = useState(0);
+
+  const onGuess = (shoe: Shoe) => setGame((g) => makeGuess(g, shoe));
+  const playAgain = () => {
+    setGame(newGame(getShoe()));
+    setRound((r) => r + 1);
+  };
+
+  const used = game.guessResults.length;
+  const playing = game.gameStatus === "playing";
+  const emptyRows = Math.max(game.totalGuesses - used, 0);
+
+  return (
+    <main className="mx-auto flex max-w-[640px] flex-col px-4 pt-6 pb-10">
+      <section aria-label="Your guesses">
+        <ColumnHeadings />
+        <ol className="flex flex-col gap-1.5">
+          {game.guessResults.map((r, i) => (
+            <GuessRow
+              key={`${round}-${r.shoeGuessed.brand}-${r.shoeGuessed.name}`}
+              result={r}
+              won={game.gameStatus === "won" && i === used - 1}
+            />
+          ))}
+          {playing &&
+            Array.from({ length: emptyRows }, (_, i) => (
+              <EmptyRow key={`empty-${i}`} next={i === 0} />
+            ))}
+        </ol>
+      </section>
+
+      <section className="mx-auto mt-8 w-full max-w-md" aria-live="polite">
+        {playing ? (
+          <ShoePicker
+            key={round}
+            shoes={shoes}
+            guessed={game.guessResults.map((r) => r.shoeGuessed)}
+            onPick={onGuess}
+            autoFocus={round > 0}
+          />
+        ) : (
+          <Result game={game} mode={mode} onPlayAgain={playAgain} />
+        )}
+      </section>
+    </main>
+  );
+}
+
+function Result({
+  game,
+  mode,
+  onPlayAgain,
+}: {
+  game: GameState;
+  mode: Mode;
+  onPlayAgain: () => void;
+}) {
   const won = game.gameStatus === "won";
   const tries = game.guessResults.length;
   const answer = `${game.shoe.brand} ${game.shoe.name}`;
@@ -94,18 +155,26 @@ function Result({ game, onPlayAgain }: { game: GameState; onPlayAgain: () => voi
   const heading = won ? (tries === 1 ? "Flashed it!" : `Sent in ${tries}!`) : "Out of guesses";
   const body = won ? `It was the ${answer}.` : `The shoe was the ${answer}.`;
 
+  const buttonClass =
+    "mt-5 inline-block rounded-full bg-hit px-8 py-3 text-base font-bold text-white hover:brightness-110";
+
   return (
     <div className="result-in text-center">
       <h2 className="text-2xl font-extrabold">{heading}</h2>
       <p className="mt-1 text-base">{body}</p>
-      <button
-        type="button"
-        autoFocus
-        onClick={onPlayAgain}
-        className="mt-5 rounded-full bg-hit px-8 py-3 text-base font-bold text-white hover:brightness-110"
-      >
-        Play again
-      </button>
+      {mode === "daily" ? (
+        <>
+          <p className="mt-1 text-base text-ink-soft">Come back tomorrow for a new shoe.</p>
+          {/* The daily shoe can't be replayed, so offer unlimited instead. */}
+          <a href={UNLIMITED_HASH} autoFocus className={buttonClass}>
+            Play unlimited
+          </a>
+        </>
+      ) : (
+        <button type="button" autoFocus onClick={onPlayAgain} className={buttonClass}>
+          Play again
+        </button>
+      )}
     </div>
   );
 }
