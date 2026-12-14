@@ -46,7 +46,7 @@ export function updateStats(game: GameState, isDaily: boolean): ShoedleStats {
   const stats: ShoedleStats = fetchStats();
   const won = game.gameStatus === "won";
   const streak = isDaily ? "dailyStreak" : "unlimStreak";
-  const guesses = game.totalGuesses;
+  const guesses = game.guessResults.length;
 
   stats[streak] = won ? stats[streak] + 1 : 0;
 
