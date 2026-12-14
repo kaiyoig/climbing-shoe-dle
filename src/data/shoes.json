@@ -1109,5 +1109,126 @@
     "closure": "Velcro",
     "year": 2024,
     "price": 169
+  },
+  {
+    "name": "Niad Brain Dead",
+    "brand": "Five Ten",
+    "rubber": "Stealth C4",
+    "asymmetry": "Low",
+    "downturn": "Flat",
+    "volume": "N/A",
+    "closure": "Slipper",
+    "year": 2026,
+    "price": 180
+  },
+  {
+    "name": "Niad Moccasym",
+    "brand": "Five Ten",
+    "rubber": "Stealth C4",
+    "asymmetry": "Low",
+    "downturn": "Flat",
+    "volume": "N/A",
+    "closure": "Slipper",
+    "year": 2021,
+    "price": 125
+  },
+  {
+    "name": "Kirigami Men's",
+    "brand": "Five Ten",
+    "rubber": "Stealth C4",
+    "asymmetry": "Low",
+    "downturn": "Flat",
+    "volume": "Normal",
+    "closure": "Velcro",
+    "year": 2020,
+    "price": 100
+  },
+  {
+    "name": "Kirigami Women's",
+    "brand": "Five Ten",
+    "rubber": "Stealth C4",
+    "asymmetry": "Low",
+    "downturn": "Flat",
+    "volume": "LV",
+    "closure": "Velcro",
+    "year": 2020,
+    "price": 100
+  },
+  {
+    "name": "Niad VCS",
+    "brand": "Five Ten",
+    "rubber": "Stealth C4",
+    "asymmetry": "Low",
+    "downturn": "Flat",
+    "volume": "Normal",
+    "closure": "Velcro",
+    "year": 2021,
+    "price": 150
+  },
+  {
+    "name": "Niad VCS Women's",
+    "brand": "Five Ten",
+    "rubber": "Stealth C4",
+    "asymmetry": "Low",
+    "downturn": "Flat",
+    "volume": "LV",
+    "closure": "Velcro",
+    "year": 2021,
+    "price": 150
+  },
+  {
+    "name": "Diamond S",
+    "brand": "Ocun",
+    "rubber": "CAT 1.5",
+    "asymmetry": "High",
+    "downturn": "Aggressive",
+    "volume": "N/A",
+    "closure": "Velcro",
+    "year": 2025,
+    "price": 189.95
+  },
+  {
+    "name": "Advancer LU",
+    "brand": "Ocun",
+    "rubber": "CAT 1.5",
+    "asymmetry": "Low",
+    "downturn": "Flat",
+    "volume": "N/A",
+    "closure": "Laces",
+    "year": 2023,
+    "price": 119.95
+  },
+  {
+    "name": "Advancer QC",
+    "brand": "Ocun",
+    "rubber": "CAT 1.5",
+    "asymmetry": "Low",
+    "downturn": "Flat",
+    "volume": "N/A",
+    "closure": "Velcro",
+    "year": 2024,
+    "price": 119.95
+  },
+  {
+    "name": "Bullit",
+    "brand": "Ocun",
+    "rubber": "CAT 1.5",
+    "asymmetry": "Moderate",
+    "downturn": "Moderate",
+    "volume": "N/A",
+    "closure": "Velcro",
+    "year": 2021,
+    "price": 159.95
+  },
+  {
+    "name": "Fury",
+    "brand": "Ocun",
+    "rubber": "CAT 1.5",
+    "asymmetry": "High",
+    "downturn": "Aggressive",
+    "volume": "N/A",
+    "closure": "Velcro",
+    "year": 2023,
+    "price": 189.95
   }
 ]
