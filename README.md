@@ -1,4 +1,4 @@
-# The Climbing Shoedle v0.1.0
+# The Climbing Shoedle v1.0.0
 
 Wordle but for climbing shoes!
 
@@ -24,4 +24,3 @@ Fields tagged as "exact match" will only tell you whether your guess was right o
 
 ## Future goals
 - Add lots more shoes from other brands
-- add stats for daily and unlimited modes (e.g., average guesses, winrate %, streak).
