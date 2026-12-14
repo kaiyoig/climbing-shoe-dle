@@ -40,7 +40,7 @@ export function fetchStats(): ShoedleStats {
 export function updateStats(game: GameState, isDaily: boolean): ShoedleStats {
   if (game.gameStatus === "playing") {
     console.error("Error: updateStats only works on finished gameStatus");
-    return;
+    return fetchStats();
   }
 
   const stats: ShoedleStats = fetchStats();

@@ -3,8 +3,10 @@ import { makeGuess, newGame, type GameState } from "./Game";
 import { type Shoe } from "./Shoe";
 import { getRandomShoe, getAllShoes, getDailyShoe } from "./GetShoe";
 import { ColumnHeadings, EmptyRow, GuessRow } from "./components/GuessRow";
+import { StatsGlyph } from "./components/Glyphs";
 import { HelpDialog } from "./components/HelpDialog";
 import { ShoePicker } from "./components/ShoePicker";
+import { StatsDialog, StatsRow } from "./components/Stats";
 import { fetchStats, updateStats, type ShoedleStats } from "./Stats";
 
 const SEEN_HELP_KEY = "shoedle-seen-help";
@@ -14,12 +16,17 @@ export type Mode = "daily" | "unlimited";
 const DAILY_HASH = "#/daily";
 const UNLIMITED_HASH = "#/";
 
+const HEADER_BUTTON =
+  "flex size-10 items-center justify-center rounded-full border-2 border-ink text-lg font-bold hover:bg-[#eceeef]";
+
 const modeFromHash = (): Mode =>
   window.location.hash === DAILY_HASH ? "daily" : "unlimited";
 
 function App() {
   const [mode, setMode] = useState<Mode>(modeFromHash);
+  const [stats, setStats] = useState<ShoedleStats>(fetchStats);
   const helpRef = useRef<HTMLDialogElement>(null);
+  const statsRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
     const onHashChange = () => setMode(modeFromHash());
@@ -34,11 +41,23 @@ function App() {
     helpRef.current?.showModal();
   }, []);
 
+  const openStats = () => {
+    setStats(fetchStats()); // pick up games finished in another tab
+    statsRef.current?.showModal();
+  };
+
   return (
     <>
       <header className="border-b border-line">
         <div className="mx-auto grid h-14 max-w-[640px] grid-cols-[2.5rem_1fr_2.5rem] items-center px-3">
-          <span />
+          <button
+            type="button"
+            onClick={openStats}
+            aria-label="Your stats"
+            className={HEADER_BUTTON}
+          >
+            <StatsGlyph />
+          </button>
           <h1 className="text-center text-[1.75rem] font-extrabold tracking-tight">
             Shoedle
           </h1>
@@ -46,7 +65,7 @@ function App() {
             type="button"
             onClick={() => helpRef.current?.showModal()}
             aria-label="How to play"
-            className="flex size-10 items-center justify-center rounded-full border-2 border-ink text-lg font-bold hover:bg-[#eceeef]"
+            className={HEADER_BUTTON}
           >
             ?
           </button>
@@ -65,9 +84,15 @@ function App() {
       </header>
 
       {/* Keyed by mode so switching tabs starts that mode fresh. */}
-      <Shoedle key={mode} mode={mode} />
+      <Shoedle
+        key={mode}
+        mode={mode}
+        stats={stats}
+        onGameOver={(game) => setStats(updateStats(game, mode === "daily"))}
+      />
 
       <HelpDialog dialogRef={helpRef} mode={mode} />
+      <StatsDialog dialogRef={statsRef} stats={stats} />
     </>
   );
 }
@@ -96,7 +121,15 @@ function ModeTab({
   );
 }
 
-function Shoedle({ mode }: { mode: Mode }) {
+function Shoedle({
+  mode,
+  stats,
+  onGameOver,
+}: {
+  mode: Mode;
+  stats: ShoedleStats;
+  onGameOver: (game: GameState) => void;
+}) {
   const getShoe = mode === "daily" ? getDailyShoe : getRandomShoe;
   const shoes = useMemo(() => getAllShoes(), []);
   const [game, setGame] = useState<GameState>(() => newGame(getShoe()));
@@ -106,7 +139,7 @@ function Shoedle({ mode }: { mode: Mode }) {
     const next = makeGuess(game, shoe);
     if (next === game) return; // repeat guess or game already over
     setGame(next);
-    if (next.gameStatus !== "playing") updateStats(next, mode === "daily");
+    if (next.gameStatus !== "playing") onGameOver(next);
   };
   const playAgain = () => {
     setGame(newGame(getShoe()));
@@ -146,7 +179,12 @@ function Shoedle({ mode }: { mode: Mode }) {
             autoFocus={round > 0}
           />
         ) : (
-          <Result game={game} mode={mode} onPlayAgain={playAgain} />
+          <Result
+            game={game}
+            mode={mode}
+            stats={stats}
+            onPlayAgain={playAgain}
+          />
         )}
       </section>
     </main>
@@ -156,10 +194,12 @@ function Shoedle({ mode }: { mode: Mode }) {
 function Result({
   game,
   mode,
+  stats,
   onPlayAgain,
 }: {
   game: GameState;
   mode: Mode;
+  stats: ShoedleStats;
   onPlayAgain: () => void;
 }) {
   const won = game.gameStatus === "won";
@@ -173,30 +213,26 @@ function Result({
     : "Out of guesses";
   const body = won ? `It was the ${answer}.` : `The shoe was the ${answer}.`;
 
-  const stats = fetchStats();
-  const isDaily = mode === "daily";
-  console.log(`${isDaily ? "Daily Streak" : "Unlimited Streak"}: ${isDaily ? stats.dailyStreak : stats.unlimStreak}
-              Total Games Played: ${stats.totalGames}
-              Shortest Game: ${stats.shortestGame ? stats.shortestGame : "You need to play at least one game for this stat."}
-              Average Guesses / Game: ${stats.averageGame ? stats.averageGame : "You need to play at least one game for this stats."}`);
-
   const buttonClass =
-    "mt-5 inline-block rounded-full bg-hit px-8 py-3 text-base font-bold text-white hover:brightness-110";
+    "mt-6 inline-block rounded-full bg-hit px-8 py-3 text-base font-bold text-white hover:brightness-110";
 
   return (
     <div className="result-in text-center">
       <h2 className="text-2xl font-extrabold">{heading}</h2>
       <p className="mt-1 text-base">{body}</p>
+      {mode === "daily" && (
+        <p className="mt-1 text-base text-ink-soft">
+          Come back tomorrow for a new shoe.
+        </p>
+      )}
+      <div className="mt-6">
+        <StatsRow stats={stats} mode={mode} />
+      </div>
       {mode === "daily" ? (
-        <>
-          <p className="mt-1 text-base text-ink-soft">
-            Come back tomorrow for a new shoe.
-          </p>
-          {/* The daily shoe can't be replayed, so offer unlimited instead. */}
-          <a href={UNLIMITED_HASH} autoFocus className={buttonClass}>
-            Play unlimited
-          </a>
-        </>
+        // The daily shoe can't be replayed, so offer unlimited instead.
+        <a href={UNLIMITED_HASH} autoFocus className={buttonClass}>
+          Play unlimited
+        </a>
       ) : (
         <button
           type="button"
