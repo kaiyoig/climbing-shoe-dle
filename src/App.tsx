@@ -5,6 +5,7 @@ import { getRandomShoe, getAllShoes, getDailyShoe } from "./GetShoe";
 import { ColumnHeadings, EmptyRow, GuessRow } from "./components/GuessRow";
 import { HelpDialog } from "./components/HelpDialog";
 import { ShoePicker } from "./components/ShoePicker";
+import { fetchStats, updateStats, type ShoedleStats } from "./Stats";
 
 const SEEN_HELP_KEY = "shoedle-seen-help";
 
@@ -13,7 +14,8 @@ export type Mode = "daily" | "unlimited";
 const DAILY_HASH = "#/daily";
 const UNLIMITED_HASH = "#/";
 
-const modeFromHash = (): Mode => (window.location.hash === DAILY_HASH ? "daily" : "unlimited");
+const modeFromHash = (): Mode =>
+  window.location.hash === DAILY_HASH ? "daily" : "unlimited";
 
 function App() {
   const [mode, setMode] = useState<Mode>(modeFromHash);
@@ -37,7 +39,9 @@ function App() {
       <header className="border-b border-line">
         <div className="mx-auto grid h-14 max-w-[640px] grid-cols-[2.5rem_1fr_2.5rem] items-center px-3">
           <span />
-          <h1 className="text-center text-[1.75rem] font-extrabold tracking-tight">Shoedle</h1>
+          <h1 className="text-center text-[1.75rem] font-extrabold tracking-tight">
+            Shoedle
+          </h1>
           <button
             type="button"
             onClick={() => helpRef.current?.showModal()}
@@ -47,7 +51,10 @@ function App() {
             ?
           </button>
         </div>
-        <nav aria-label="Game mode" className="mx-auto flex max-w-[640px] justify-center gap-6">
+        <nav
+          aria-label="Game mode"
+          className="mx-auto flex max-w-[640px] justify-center gap-6"
+        >
           <ModeTab href={DAILY_HASH} current={mode === "daily"}>
             Daily
           </ModeTab>
@@ -79,7 +86,9 @@ function ModeTab({
       href={href}
       aria-current={current ? "page" : undefined}
       className={`-mb-px border-b-2 px-1 pb-2 text-base font-bold ${
-        current ? "border-ink text-ink" : "border-transparent text-ink-soft hover:text-ink"
+        current
+          ? "border-ink text-ink"
+          : "border-transparent text-ink-soft hover:text-ink"
       }`}
     >
       {children}
@@ -152,8 +161,20 @@ function Result({
   const tries = game.guessResults.length;
   const answer = `${game.shoe.brand} ${game.shoe.name}`;
 
-  const heading = won ? (tries === 1 ? "Flashed it!" : `Sent in ${tries}!`) : "Out of guesses";
+  const heading = won
+    ? tries === 1
+      ? "Flashed it!"
+      : `Sent in ${tries}!`
+    : "Out of guesses";
   const body = won ? `It was the ${answer}.` : `The shoe was the ${answer}.`;
+
+  // stats update
+  const isDaily = mode === "daily";
+  const stats: ShoedleStats = updateStats(game, isDaily);
+  console.log(`${isDaily ? "Daily Streak" : "Unlimited Streak"}: ${isDaily ? stats.dailyStreak : stats.unlimStreak}
+              Total Games Played: ${stats.totalGames}
+              Shortest Game: ${stats.shortestGame ? stats.shortestGame : "You need to play at least one game for this stat."}
+              Average Guesses / Game: ${stats.averageGame ? stats.averageGame : "You need to play at least one game for this stats."}`);
 
   const buttonClass =
     "mt-5 inline-block rounded-full bg-hit px-8 py-3 text-base font-bold text-white hover:brightness-110";
@@ -164,14 +185,21 @@ function Result({
       <p className="mt-1 text-base">{body}</p>
       {mode === "daily" ? (
         <>
-          <p className="mt-1 text-base text-ink-soft">Come back tomorrow for a new shoe.</p>
+          <p className="mt-1 text-base text-ink-soft">
+            Come back tomorrow for a new shoe.
+          </p>
           {/* The daily shoe can't be replayed, so offer unlimited instead. */}
           <a href={UNLIMITED_HASH} autoFocus className={buttonClass}>
             Play unlimited
           </a>
         </>
       ) : (
-        <button type="button" autoFocus onClick={onPlayAgain} className={buttonClass}>
+        <button
+          type="button"
+          autoFocus
+          onClick={onPlayAgain}
+          className={buttonClass}
+        >
           Play again
         </button>
       )}
