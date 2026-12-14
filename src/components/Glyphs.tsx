@@ -112,3 +112,16 @@ export function CheckGlyph() {
     </svg>
   );
 }
+
+export function StatsGlyph() {
+  return (
+    <svg
+      viewBox="0 0 16 14"
+      className="h-4 w-4.5 shrink-0"
+      aria-hidden="true"
+      fill="currentColor"
+    >
+      <path d="M1 7 H4.5 V14 H1 Z M6.25 0 H9.75 V14 H6.25 Z M11.5 4 H15 V14 H11.5 Z" />
+    </svg>
+  );
+}
