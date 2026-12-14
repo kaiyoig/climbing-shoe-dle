@@ -102,7 +102,12 @@ function Shoedle({ mode }: { mode: Mode }) {
   const [game, setGame] = useState<GameState>(() => newGame(getShoe()));
   const [round, setRound] = useState(0);
 
-  const onGuess = (shoe: Shoe) => setGame((g) => makeGuess(g, shoe));
+  const onGuess = (shoe: Shoe) => {
+    const next = makeGuess(game, shoe);
+    if (next === game) return; // repeat guess or game already over
+    setGame(next);
+    if (next.gameStatus !== "playing") updateStats(next, mode === "daily");
+  };
   const playAgain = () => {
     setGame(newGame(getShoe()));
     setRound((r) => r + 1);
@@ -168,9 +173,8 @@ function Result({
     : "Out of guesses";
   const body = won ? `It was the ${answer}.` : `The shoe was the ${answer}.`;
 
-  // stats update
+  const stats = fetchStats();
   const isDaily = mode === "daily";
-  const stats: ShoedleStats = updateStats(game, isDaily);
   console.log(`${isDaily ? "Daily Streak" : "Unlimited Streak"}: ${isDaily ? stats.dailyStreak : stats.unlimStreak}
               Total Games Played: ${stats.totalGames}
               Shortest Game: ${stats.shortestGame ? stats.shortestGame : "You need to play at least one game for this stat."}
